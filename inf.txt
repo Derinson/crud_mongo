@@ -1,0 +1,63 @@
+use crud;
+
+db.personas.insert({
+    "paterno" : "Martinez",
+    "materno" : "Hernandez",
+    "nombre" : "Juan",
+    "fecha_nacimiento" : "01-04-2000"
+});
+
+db.createUser(
+  {
+    user :  "mongoadmin",
+    pwd :  "123456",
+    roles :  [
+      	 { 	role :  "readWrite",  db :  "crud" 	}
+    ]
+  }
+);
+
+mongosh -u  mongoadmin -p 123456 --authenticationDatabase crud
+
+
+
+
+
+ db.Clente.insert({
+    Nom_Cliente: 'Derinson',
+    Identificacion: 1000190702,
+    hijos_familia: 'si',
+    cantidad_hijos: 3,
+    hijos: {
+      nombre: 'juan',
+      genero: 'M',
+      estudia: 'si',
+      fecha_nac: '11/06/22'
+    });
+	
+	
+	db.createUser(
+  {
+    user :  "mongoadmin",
+    pwd :  "123456",
+    roles :  [
+      	 { 	role :  "readWrite",  db :  "ABC-mongodb" 	}
+    ]
+  }
+);
+
+mongosh -u  mongoadmin -p 123456 --authenticationDatabase ABC-mongodb
+
+
+
+ENUNCIADO:
+Sistema CRUD en PHP con MongoDB, desplegado localmente, que permite gestionar registros de personas y generar informes XML.
+
+ARQUITECTURA:
+Frontend: HTML + Bootstrap
+Backend: PHP + MongoDB
+Servicios: insertar.php, actualizar.php, eliminar.php, mostrarDatos()
+Informe: xml_report.php
+
+APRENDIZAJE INDEPENDIENTE:
+Durante el desarrollo se investigó cómo conectar PHP con MongoDB usando Composer, estructurar clases reutilizables, manejar sesiones y generar XML dinámico. Se resolvieron errores de entorno y se aplicaron buenas prácticas de organización de carpetas y código.
