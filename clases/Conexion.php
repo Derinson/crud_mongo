@@ -1,19 +1,18 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . "/crud_mongo/vendor/autoload.php";
+
+require_once __DIR__ . '/../vendor/autoload.php'; // Carga Composer
+
+use MongoDB\Client;
 
 class Conexion {
     public static function conectar() {
-        try {
-            // URI de conexión a MongoDB Atlas con host real
-            $cadenaConexion = "mongodb+srv://Derinson:AGUAdulce12@cluster0.30k0ago.mongodb.net/crud?retryWrites=true&w=majority";
+        // Obtiene la URI desde variable de entorno
+        $cadenaConexion = getenv("MONGO_URI");
 
-            // Crear cliente MongoDB
-            $cliente = new MongoDB\Client($cadenaConexion);
+        // Crea el cliente de MongoDB
+        $cliente = new Client($cadenaConexion);
 
-            // Seleccionar base de datos
-            return $cliente->selectDatabase("crud");
-        } catch (\Throwable $th) {
-            return $th->getMessage();
-        }
+        // Retorna la base de datos (asegúrate que el nombre sea correcto y en minúsculas)
+        return $cliente->selectDatabase("crud");
     }
 }
